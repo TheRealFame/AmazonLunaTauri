@@ -2,7 +2,7 @@
 Type=Application
 Name=Amazon Luna
 Comment=Unofficial Amazon Luna desktop client (Tauri)
-Exec=sh -c "dirname %k | xargs -I{} {}/src-tauri/target/release/amazon-luna-tauri --windowed"
+Exec=sh -c "dirname %k | xargs -I @ @/src-tauri/target/release/amazon-luna-tauri --windowed"
 Icon=amazon-luna-tauri
 Terminal=false
 Categories=Game;
