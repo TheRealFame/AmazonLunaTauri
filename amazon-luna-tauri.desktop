@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Amazon Luna
+Comment=Unofficial Amazon Luna desktop client (Tauri)
+Exec=amazon-luna-tauri --windowed
+Icon=amazon-luna-tauri
+Terminal=false
+Categories=Game;
+StartupNotify=true
+StartupWMClass=amazon-luna-tauri

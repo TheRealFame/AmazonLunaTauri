@@ -1,0 +1,22 @@
+# Build outputs
+src-tauri/target/
+src-tauri/gen/
+dist/
+node_modules/
+
+# Local environment, logs, and user session/config files
+.env
+.env.*
+*.log
+*.local
+*.db
+*.sqlite
+*.cookies
+.cache/
+.config/
+
+# Release packages
+*.AppImage
+*.deb
+*.rpm
+*.tar.gz
