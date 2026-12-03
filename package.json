@@ -2,11 +2,39 @@
   "name": "amazon-luna-tauri",
   "version": "1.0.0",
   "private": true,
-  "description": "Unofficial Linux desktop client for Amazon Luna built with Tauri v2",
+  "description": "Unofficial clean-room Linux desktop client for Amazon Luna",
   "license": "MIT",
+  "main": "src/main.js",
   "scripts": {
-    "dev": "cargo tauri dev",
-    "build": "cargo tauri build",
-    "check": "cargo check --manifest-path src-tauri/Cargo.toml"
+    "start": "electron . --windowed",
+    "test": "node tests/cli.test.js",
+    "build": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^41.1.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.github.amazonlunatauri.desktop",
+    "productName": "Amazon Luna",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm",
+        "tar.gz"
+      ],
+      "category": "Game",
+      "icon": "assets/icons",
+      "executableName": "amazon-luna-tauri"
+    }
   }
 }
