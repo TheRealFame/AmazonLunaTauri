@@ -205,6 +205,20 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  const userAgent = resolveUserAgent(config);
+  app.userAgentFallback = userAgent;
+
+  // Override Sec-CH-UA* Client Hints headers so Amazon Luna sees Windows/ChromeOS
+  const chPlatform = config.spoofChromeOs ? '"Chrome OS"' : '"Windows"';
+  session.defaultSession.webRequest.onBeforeSendHeaders((details, callback) => {
+    const headers = details.requestHeaders || {};
+    headers['User-Agent'] = userAgent;
+    headers['Sec-CH-UA'] = '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"';
+    headers['Sec-CH-UA-Platform'] = chPlatform;
+    headers['Sec-CH-UA-Mobile'] = '?0';
+    callback({ requestHeaders: headers });
+  });
+
   // Deny camera access by default; allow microphone, pointer lock, fullscreen, HID
   session.defaultSession.setPermissionRequestHandler((_webContents, permission, callback, details) => {
     if (permission === 'media') {

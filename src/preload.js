@@ -34,6 +34,47 @@ const mainWorldScript = `(function() {
   const RES_HEIGHT = ${Number.isFinite(resHeight) ? resHeight : 'null'};
   const REFRESH_RATE = ${Number.isFinite(refreshRate) ? refreshRate : 'null'};
 
+  // 0. Spoof Windows/ChromeOS platform & Client Hints so Amazon Luna never
+  //    rejects Linux with "Unsupported OS".
+  try {
+    const isCrOS = navigator.userAgent.includes('CrOS');
+    const plat = isCrOS ? 'Linux x86_64' : 'Win32';
+    const uadPlat = isCrOS ? 'Chrome OS' : 'Windows';
+    Object.defineProperty(navigator, 'platform', { get: () => plat, configurable: true });
+    Object.defineProperty(navigator, 'vendor', { get: () => 'Google Inc.', configurable: true });
+    if (!window.chrome) {
+      Object.defineProperty(window, 'chrome', {
+        value: { runtime: {}, app: { isInstalled: false } },
+        configurable: true,
+        enumerable: true
+      });
+    }
+    const brands = [
+      { brand: 'Google Chrome', version: '131' },
+      { brand: 'Chromium', version: '131' },
+      { brand: 'Not_A Brand', version: '24' }
+    ];
+    Object.defineProperty(navigator, 'userAgentData', {
+      get: () => ({
+        brands,
+        mobile: false,
+        platform: uadPlat,
+        getHighEntropyValues: async () => ({
+          brands,
+          mobile: false,
+          platform: uadPlat,
+          platformVersion: isCrOS ? '14541.0.0' : '15.0.0',
+          architecture: 'x86',
+          bitness: '64',
+          model: '',
+          uaFullVersion: '131.0.6778.204'
+        }),
+        toJSON: () => ({ brands, mobile: false, platform: uadPlat })
+      }),
+      configurable: true
+    });
+  } catch (_) {}
+
   // 1. Optional screen resolution / refresh rate overrides
   if (RES_WIDTH && RES_HEIGHT) {
     try {
