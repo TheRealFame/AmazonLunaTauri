@@ -1,8 +1,9 @@
 {
   "name": "amazon-luna-tauri",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "private": true,
   "description": "Unofficial clean-room Linux desktop client for Amazon Luna",
+  "author": "AmazonLunaTauri Contributors <noreply@example.com>",
   "license": "MIT",
   "main": "src/main.js",
   "scripts": {
@@ -26,6 +27,7 @@
       "package.json"
     ],
     "linux": {
+      "maintainer": "AmazonLunaTauri Contributors <noreply@example.com>",
       "target": [
         "AppImage",
         "deb",
