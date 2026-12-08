@@ -1,6 +1,6 @@
 {
   "name": "amazon-luna-tauri",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "description": "Unofficial clean-room Linux desktop client for Amazon Luna",
   "author": "AmazonLunaTauri Contributors <noreply@example.com>",

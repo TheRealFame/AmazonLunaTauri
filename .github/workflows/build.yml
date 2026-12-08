@@ -24,6 +24,11 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Install Linux Build Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm libarchive-tools fakeroot
+
       - name: Install dependencies
         run: npm install
 
@@ -31,7 +36,7 @@ jobs:
         run: npm test
 
       - name: Build Linux bundles
-        run: npm run build
+        run: npm run build -- --publish never
 
       - name: Upload Linux bundles
         uses: actions/upload-artifact@v4
